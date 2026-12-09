@@ -34,4 +34,7 @@ class ProfilesRow extends SupabaseDataRow {
 
   String? get address => getField<String>('address');
   set address(String? value) => setField<String>('address', value);
+
+  String? get email => getField<String>('email');
+  set email(String? value) => setField<String>('email', value);
 }

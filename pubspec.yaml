@@ -36,8 +36,12 @@ dependencies:
   collection: 1.19.1
   cross_file: 0.3.5+5
   csslib: 1.0.2
+  dropdown_button2: 
+    git:
+      url: https://github.com/FlutterFlow/dropdown_button2.git
+      ref: 514178337dfbea442f617daed39c704b57593fc9
+      path: packages/dropdown_button2
   file_picker: 10.3.10
-  floating_bottom_navigation_bar: 1.5.2
   flutter_animate: 4.5.2
   flutter_cache_manager: 3.4.1
   flutter_plugin_android_lifecycle: 2.0.35
