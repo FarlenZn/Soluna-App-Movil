@@ -383,9 +383,13 @@ class _LoginWidgetState extends State<LoginWidget>
                                   ),
                                   suffixIcon: InkWell(
                                     onTap: () async {
-                                      safeSetState(() =>
-                                          _model.passwordLoginVisibility =
-                                              !_model.passwordLoginVisibility);
+                                      await ffTogglePasswordVisibility(
+                                        _model.passwordLoginFocusNode,
+                                        _model.passwordLoginTextController,
+                                        () => safeSetState(() => _model
+                                                .passwordLoginVisibility =
+                                            !_model.passwordLoginVisibility),
+                                      );
                                     },
                                     focusNode: _model
                                         .passwordLoginPasswordVisibilityFocusNode

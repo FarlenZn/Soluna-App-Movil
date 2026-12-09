@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart'
     show ChangeNotifier, Color, Colors, VoidCallback;
 import '/backend/schema/structs/index.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FFAppState extends ChangeNotifier {
   static FFAppState _instance = FFAppState._internal();
@@ -15,12 +16,19 @@ class FFAppState extends ChangeNotifier {
     _instance = FFAppState._internal();
   }
 
-  Future initializePersistedState() async {}
+  Future initializePersistedState() async {
+    prefs = await SharedPreferences.getInstance();
+    _safeInit(() {
+      _rolUsuario = prefs.getString('ff_rolUsuario') ?? _rolUsuario;
+    });
+  }
 
   void update(VoidCallback callback) {
     callback();
     notifyListeners();
   }
+
+  late SharedPreferences prefs;
 
   List<ItemCarritoStruct> _carrito = [];
   List<ItemCarritoStruct> get carrito => _carrito;
@@ -74,4 +82,23 @@ class FFAppState extends ChangeNotifier {
   set longitud(double value) {
     _longitud = value;
   }
+
+  String _rolUsuario = '';
+  String get rolUsuario => _rolUsuario;
+  set rolUsuario(String value) {
+    _rolUsuario = value;
+    prefs.setString('ff_rolUsuario', value);
+  }
+}
+
+void _safeInit(Function() initializeField) {
+  try {
+    initializeField();
+  } catch (_) {}
+}
+
+Future _safeInitAsync(Function() initializeField) async {
+  try {
+    await initializeField();
+  } catch (_) {}
 }

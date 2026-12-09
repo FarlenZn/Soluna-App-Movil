@@ -15,6 +15,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'perfil_model.dart';
 export 'perfil_model.dart';
 
+/// nav
+///
 class PerfilWidget extends StatefulWidget {
   const PerfilWidget({super.key});
 
@@ -136,8 +138,8 @@ class _PerfilWidgetState extends State<PerfilWidget>
               child: Stack(
                 children: [
                   Container(
-                    width: 405.0,
-                    height: 153.67,
+                    width: 433.9,
+                    height: 153.7,
                     decoration: BoxDecoration(),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8.0),
@@ -221,6 +223,132 @@ class _PerfilWidgetState extends State<PerfilWidget>
                                                   .fontStyle,
                                         ),
                                   ),
+                                ),
+                                Stack(
+                                  children: [
+                                    if (perfilProfilesRow?.role == 'admin')
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional(0.0, 1.0),
+                                        child: Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 30.0, 45.0, 0.0),
+                                          child: FFButtonWidget(
+                                            onPressed: () async {
+                                              context.pushNamed(
+                                                  AdminUsuariosWidget
+                                                      .routeName);
+                                            },
+                                            text: 'Panel de admin',
+                                            options: FFButtonOptions(
+                                              height: 40.0,
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 0.0, 16.0, 0.0),
+                                              iconPadding: EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 0.0, 0.0),
+                                              color: Color(0xFF37393B),
+                                              textStyle: FlutterFlowTheme.of(
+                                                      context)
+                                                  .titleSmall
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.interTight(
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontStyle,
+                                                    ),
+                                                    color: Colors.white,
+                                                    fontSize: 12.0,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleSmall
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleSmall
+                                                            .fontStyle,
+                                                  ),
+                                              elevation: 5.0,
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    if (perfilProfilesRow?.role == 'trabajador')
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional(0.0, 1.0),
+                                        child: Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 30.0, 45.0, 0.0),
+                                          child: FFButtonWidget(
+                                            onPressed: () async {
+                                              context.pushNamed(
+                                                  AdminUsuariosWidget
+                                                      .routeName);
+                                            },
+                                            text: 'Panel de trabajador',
+                                            options: FFButtonOptions(
+                                              height: 40.0,
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 0.0, 16.0, 0.0),
+                                              iconPadding: EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 0.0, 0.0),
+                                              color: Color(0xFF37393B),
+                                              textStyle: FlutterFlowTheme.of(
+                                                      context)
+                                                  .titleSmall
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.interTight(
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontStyle,
+                                                    ),
+                                                    color: Colors.white,
+                                                    fontSize: 12.0,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleSmall
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleSmall
+                                                            .fontStyle,
+                                                  ),
+                                              elevation: 5.0,
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional(0.0, 0.0),
@@ -493,7 +621,7 @@ class _PerfilWidgetState extends State<PerfilWidget>
                                                   )
                                                 ],
                                               ),
-                                              elevation: 0.0,
+                                              elevation: 1.0,
                                               borderSide: BorderSide(
                                                 color: Color(0xFF1D4933),
                                                 width: 1.0,
@@ -632,7 +760,6 @@ class _PerfilWidgetState extends State<PerfilWidget>
                                                   BorderRadius.circular(10.0),
                                             ),
                                             filled: true,
-                                            fillColor: Colors.white,
                                             contentPadding:
                                                 EdgeInsets.all(18.0),
                                           ),
@@ -790,7 +917,6 @@ class _PerfilWidgetState extends State<PerfilWidget>
                                                   BorderRadius.circular(10.0),
                                             ),
                                             filled: true,
-                                            fillColor: Colors.white,
                                             contentPadding:
                                                 EdgeInsets.all(18.0),
                                           ),
@@ -947,7 +1073,6 @@ class _PerfilWidgetState extends State<PerfilWidget>
                                                   BorderRadius.circular(10.0),
                                             ),
                                             filled: true,
-                                            fillColor: Colors.white,
                                             contentPadding:
                                                 EdgeInsets.all(18.0),
                                           ),

@@ -11,7 +11,6 @@ import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
-import 'package:floating_bottom_navigation_bar/floating_bottom_navigation_bar.dart';
 import 'index.dart';
 
 void main() async {
@@ -158,17 +157,10 @@ class _NavBarPageState extends State<NavBarPage> {
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
-    final MediaQueryData queryData = MediaQuery.of(context);
-
     return Scaffold(
       resizeToAvoidBottomInset: !widget.disableResizeToAvoidBottomInset,
-      body: MediaQuery(
-          data: queryData
-              .removeViewInsets(removeBottom: true)
-              .removeViewPadding(removeBottom: true),
-          child: _currentPage ?? tabs[_currentPageName]!),
-      extendBody: true,
-      bottomNavigationBar: FloatingNavbar(
+      body: _currentPage ?? tabs[_currentPageName],
+      bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
         onTap: (i) => safeSetState(() {
           _currentPage = null;
@@ -177,113 +169,57 @@ class _NavBarPageState extends State<NavBarPage> {
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
         selectedItemColor: Color(0xFFF9B522),
         unselectedItemColor: FlutterFlowTheme.of(context).secondaryText,
-        selectedBackgroundColor: Color(0x00000000),
-        borderRadius: 8.0,
-        itemBorderRadius: 8.0,
-        margin: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        width: double.infinity,
-        elevation: 0.0,
-        items: [
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  currentIndex == 0 ? Icons.home : Icons.home_outlined,
-                  color: currentIndex == 0
-                      ? Color(0xFFF9B522)
-                      : FlutterFlowTheme.of(context).secondaryText,
-                  size: currentIndex == 0 ? 30.0 : 30.0,
-                ),
-                Text(
-                  'Menú',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 0
-                        ? Color(0xFFF9B522)
-                        : FlutterFlowTheme.of(context).secondaryText,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
+        showSelectedLabels: true,
+        showUnselectedLabels: false,
+        type: BottomNavigationBarType.fixed,
+        items: <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.home_outlined,
+              size: 25.0,
             ),
+            activeIcon: Icon(
+              Icons.home,
+              size: 25.0,
+            ),
+            label: 'Menú',
+            tooltip: '',
           ),
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  currentIndex == 1
-                      ? Icons.shopping_bag_rounded
-                      : Icons.shopping_bag_outlined,
-                  color: currentIndex == 1
-                      ? Color(0xFFF9B522)
-                      : FlutterFlowTheme.of(context).secondaryText,
-                  size: currentIndex == 1 ? 30.0 : 30.0,
-                ),
-                Text(
-                  'pedido',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 1
-                        ? Color(0xFFF9B522)
-                        : FlutterFlowTheme.of(context).secondaryText,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.shopping_bag_outlined,
+              size: 25.0,
             ),
+            activeIcon: Icon(
+              Icons.shopping_bag_rounded,
+              size: 25.0,
+            ),
+            label: 'Pedidos',
+            tooltip: '',
           ),
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  currentIndex == 2 ? Icons.article : Icons.article_outlined,
-                  color: currentIndex == 2
-                      ? Color(0xFFF9B522)
-                      : FlutterFlowTheme.of(context).secondaryText,
-                  size: currentIndex == 2 ? 30.0 : 30.0,
-                ),
-                Text(
-                  'Historial',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 2
-                        ? Color(0xFFF9B522)
-                        : FlutterFlowTheme.of(context).secondaryText,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.article_outlined,
+              size: 25.0,
             ),
+            activeIcon: Icon(
+              Icons.article,
+              size: 25.0,
+            ),
+            label: 'Historial',
+            tooltip: '',
           ),
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  currentIndex == 3
-                      ? Icons.person_rounded
-                      : Icons.person_outline_rounded,
-                  color: currentIndex == 3
-                      ? Color(0xFFF9B522)
-                      : FlutterFlowTheme.of(context).secondaryText,
-                  size: currentIndex == 3 ? 30.0 : 30.0,
-                ),
-                Text(
-                  'Perfil',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 3
-                        ? Color(0xFFF9B522)
-                        : FlutterFlowTheme.of(context).secondaryText,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.person_outline_rounded,
+              size: 25.0,
             ),
+            activeIcon: Icon(
+              Icons.person_rounded,
+              size: 25.0,
+            ),
+            label: 'Perfil',
+            tooltip: '',
           )
         ],
       ),

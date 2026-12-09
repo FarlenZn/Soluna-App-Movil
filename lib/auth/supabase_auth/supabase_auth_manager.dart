@@ -17,7 +17,11 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
   }
 
   @override
-  Future deleteUser(BuildContext context) async {
+  Future deleteUser(
+    BuildContext context, {
+    void Function(String)? onError,
+    bool showErrorSnackbar = true,
+  }) async {
     try {
       if (!loggedIn) {
         print('Error: delete user attempted with no logged in user!');
@@ -25,10 +29,14 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
       }
       await currentUser?.delete();
     } on AuthException catch (e) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.message}')),
-      );
+      final errorMsg = 'Error: ${e.message}';
+      if (showErrorSnackbar) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(errorMsg)),
+        );
+      }
+      onError?.call(errorMsg);
     }
   }
 
@@ -36,6 +44,8 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
   Future updateEmail({
     required String email,
     required BuildContext context,
+    void Function(String)? onError,
+    bool showErrorSnackbar = true,
   }) async {
     try {
       if (!loggedIn) {
@@ -44,10 +54,14 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
       }
       await currentUser?.updateEmail(email);
     } on AuthException catch (e) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.message}')),
-      );
+      final errorMsg = 'Error: ${e.message}';
+      if (showErrorSnackbar) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(errorMsg)),
+        );
+      }
+      onError?.call(errorMsg);
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
@@ -59,6 +73,8 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
   Future updatePassword({
     required String newPassword,
     required BuildContext context,
+    void Function(String)? onError,
+    bool showErrorSnackbar = true,
   }) async {
     try {
       if (!loggedIn) {
@@ -67,10 +83,14 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
       }
       await currentUser?.updatePassword(newPassword);
     } on AuthException catch (e) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.message}')),
-      );
+      final errorMsg = 'Error: ${e.message}';
+      if (showErrorSnackbar) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(errorMsg)),
+        );
+      }
+      onError?.call(errorMsg);
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
@@ -83,15 +103,21 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
     required String email,
     required BuildContext context,
     String? redirectTo,
+    void Function(String)? onError,
+    bool showErrorSnackbar = true,
   }) async {
     try {
       await SupaFlow.client.auth
           .resetPasswordForEmail(email, redirectTo: redirectTo);
     } on AuthException catch (e) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.message}')),
-      );
+      final errorMsg = 'Error: ${e.message}';
+      if (showErrorSnackbar) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(errorMsg)),
+        );
+      }
+      onError?.call(errorMsg);
       return null;
     }
     ScaffoldMessenger.of(context).showSnackBar(
@@ -103,30 +129,40 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
   Future<BaseAuthUser?> signInWithEmail(
     BuildContext context,
     String email,
-    String password,
-  ) =>
+    String password, {
+    void Function(String)? onError,
+    bool showErrorSnackbar = true,
+  }) =>
       _signInOrCreateAccount(
         context,
         () => emailSignInFunc(email, password),
+        onError: onError,
+        showErrorSnackbar: showErrorSnackbar,
       );
 
   @override
   Future<BaseAuthUser?> createAccountWithEmail(
     BuildContext context,
     String email,
-    String password,
-  ) =>
+    String password, {
+    void Function(String)? onError,
+    bool showErrorSnackbar = true,
+  }) =>
       _signInOrCreateAccount(
         context,
         () => emailCreateAccountFunc(email, password),
+        onError: onError,
+        showErrorSnackbar: showErrorSnackbar,
       );
 
   /// Tries to sign in or create an account using Supabase Auth.
   /// Returns the User object if sign in was successful.
   Future<BaseAuthUser?> _signInOrCreateAccount(
     BuildContext context,
-    Future<User?> Function() signInFunc,
-  ) async {
+    Future<User?> Function() signInFunc, {
+    void Function(String)? onError,
+    bool showErrorSnackbar = true,
+  }) async {
     try {
       final user = await signInFunc();
       final authUser = user == null ? null : SolunaAppSupabaseUser(user);
@@ -144,10 +180,13 @@ class SupabaseAuthManager extends AuthManager with EmailSignInManager {
       final errorMsg = e.message.contains('User already registered')
           ? 'Error: The email is already in use by a different account'
           : 'Error: ${e.message}';
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorMsg)),
-      );
+      if (showErrorSnackbar) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(errorMsg)),
+        );
+      }
+      onError?.call(errorMsg);
       return null;
     }
   }

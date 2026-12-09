@@ -44,21 +44,45 @@ class SolunaAppSupabaseUser extends BaseAuthUser {
   Future? sendEmailVerification() => throw UnsupportedError(
       'The send email verification operation is not yet supported.');
 
+  // Throttle state is static because a new user object is created on every
+  // auth state change.
+  // It also remembers which user it belongs to, so a different user who signs
+  // in within the window still gets a refresh right away.
+  static DateTime? _lastEmailVerifiedRefresh;
+  static String? _lastRefreshUserId;
+  static Future<void>? _refreshInFlight;
+
   @override
   bool get emailVerified {
     // Reloads the user when checking in order to get the most up to date
-    // email verified status.
-    if (loggedIn && user!.emailConfirmedAt == null) {
-      refreshUser();
+    // email verified status. Only users with an email can ever become
+    // email verified (phone users never do), and refreshes are throttled so
+    // frequent reads do not exhaust the auth token rate limit.
+    if (loggedIn &&
+        (user!.email?.isNotEmpty ?? false) &&
+        user!.emailConfirmedAt == null &&
+        _refreshInFlight == null) {
+      final now = DateTime.now();
+      final last = _lastEmailVerifiedRefresh;
+      if (last == null ||
+          _lastRefreshUserId != user!.id ||
+          now.difference(last) > const Duration(seconds: 30)) {
+        _lastEmailVerifiedRefresh = now;
+        _lastRefreshUserId = user!.id;
+        refreshUser().catchError((_) {});
+      }
     }
     return user?.emailConfirmedAt != null;
   }
 
   @override
   Future refreshUser() async {
-    await SupaFlow.client.auth
+    // Callers share one running refresh, so refreshes never stack up and
+    // every caller still waits for the fresh session.
+    await (_refreshInFlight ??= SupaFlow.client.auth
         .refreshSession()
-        .then((_) => user = SupaFlow.client.auth.currentUser);
+        .whenComplete(() => _refreshInFlight = null));
+    user = SupaFlow.client.auth.currentUser;
   }
 }
 

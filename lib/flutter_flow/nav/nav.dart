@@ -129,6 +129,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: TestCatalogoWidget.routeName,
           path: TestCatalogoWidget.routePath,
           builder: (context, params) => TestCatalogoWidget(),
+        ),
+        FFRoute(
+          name: AdminUsuariosWidget.routeName,
+          path: AdminUsuariosWidget.routePath,
+          builder: (context, params) => AdminUsuariosWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
