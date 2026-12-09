@@ -260,6 +260,8 @@ dynamic deserializeParam<T>(
             return OrderItemsRow(data);
           case OrdersRow:
             return OrdersRow(data);
+          case PedidosConInfoRow:
+            return PedidosConInfoRow(data);
           case ProductOptionsRow:
             return ProductOptionsRow(data);
           case ProductsRow:
