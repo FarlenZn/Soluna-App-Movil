@@ -13,3 +13,5 @@ export '/pages/admin_productos/admin_productos_widget.dart'
     show AdminProductosWidget;
 export '/pages/info_pedidos/info_pedidos_widget.dart' show InfoPedidosWidget;
 export '/editar_producto/editar_producto_widget.dart' show EditarProductoWidget;
+export '/pages/confirmar_pedido/confirmar_pedido_widget.dart'
+    show ConfirmarPedidoWidget;
