@@ -9,28 +9,28 @@ import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'historial_model.dart';
-export 'historial_model.dart';
+import 'historial_pedidos_model.dart';
+export 'historial_pedidos_model.dart';
 
-class HistorialWidget extends StatefulWidget {
-  const HistorialWidget({super.key});
+class HistorialPedidosWidget extends StatefulWidget {
+  const HistorialPedidosWidget({super.key});
 
-  static String routeName = 'Historial';
-  static String routePath = '/historial';
+  static String routeName = 'HistorialPedidos';
+  static String routePath = '/historialPedidos';
 
   @override
-  State<HistorialWidget> createState() => _HistorialWidgetState();
+  State<HistorialPedidosWidget> createState() => _HistorialPedidosWidgetState();
 }
 
-class _HistorialWidgetState extends State<HistorialWidget> {
-  late HistorialModel _model;
+class _HistorialPedidosWidgetState extends State<HistorialPedidosWidget> {
+  late HistorialPedidosModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => HistorialModel());
+    _model = createModel(context, () => HistorialPedidosModel());
   }
 
   @override

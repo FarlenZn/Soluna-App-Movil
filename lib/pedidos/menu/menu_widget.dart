@@ -330,9 +330,8 @@ class _MenuWidgetState extends State<MenuWidget> {
                                                             queryParameters: {
                                                               'pId':
                                                                   serializeParam(
-                                                                '',
-                                                                ParamType
-                                                                    .String,
+                                                                0,
+                                                                ParamType.int,
                                                               ),
                                                               'pNombre':
                                                                   serializeParam(
@@ -342,9 +341,8 @@ class _MenuWidgetState extends State<MenuWidget> {
                                                               ),
                                                               'pPrecio':
                                                                   serializeParam(
-                                                                '',
-                                                                ParamType
-                                                                    .String,
+                                                                0,
+                                                                ParamType.int,
                                                               ),
                                                             }.withoutNulls,
                                                           );
@@ -562,10 +560,9 @@ class _MenuWidgetState extends State<MenuWidget> {
                                                                         'pId':
                                                                             serializeParam(
                                                                           listViewProductsCatalogRow
-                                                                              .id
-                                                                              ?.toString(),
+                                                                              .id,
                                                                           ParamType
-                                                                              .String,
+                                                                              .int,
                                                                         ),
                                                                         'pNombre':
                                                                             serializeParam(
@@ -577,10 +574,9 @@ class _MenuWidgetState extends State<MenuWidget> {
                                                                         'pPrecio':
                                                                             serializeParam(
                                                                           listViewProductsCatalogRow
-                                                                              .priceFrom
-                                                                              .toString(),
+                                                                              .priceFrom,
                                                                           ParamType
-                                                                              .String,
+                                                                              .int,
                                                                         ),
                                                                       }.withoutNulls,
                                                                     );

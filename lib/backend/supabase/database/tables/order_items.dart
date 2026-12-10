@@ -29,8 +29,8 @@ class OrderItemsRow extends SupabaseDataRow {
   String get productName => getField<String>('product_name')!;
   set productName(String value) => setField<String>('product_name', value);
 
-  String get optionName => getField<String>('option_name')!;
-  set optionName(String value) => setField<String>('option_name', value);
+  String? get optionName => getField<String>('option_name');
+  set optionName(String? value) => setField<String>('option_name', value);
 
   int get unitPrice => getField<int>('unit_price')!;
   set unitPrice(int value) => setField<int>('unit_price', value);

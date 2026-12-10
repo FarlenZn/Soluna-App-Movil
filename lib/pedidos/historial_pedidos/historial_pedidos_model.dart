@@ -1,8 +1,8 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'historial_widget.dart' show HistorialWidget;
+import 'historial_pedidos_widget.dart' show HistorialPedidosWidget;
 import 'package:flutter/material.dart';
 
-class HistorialModel extends FlutterFlowModel<HistorialWidget> {
+class HistorialPedidosModel extends FlutterFlowModel<HistorialPedidosWidget> {
   ///  State fields for stateful widgets in this page.
 
   // Stores action output result for [Custom Action - repetirPedido] action in Button widget.

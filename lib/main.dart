@@ -152,7 +152,7 @@ class _NavBarPageState extends State<NavBarPage> {
     final tabs = {
       'Menu': MenuWidget(),
       'MisPedidos': MisPedidosWidget(),
-      'Historial': HistorialWidget(),
+      'HistorialPedidos': HistorialPedidosWidget(),
       'Perfil': PerfilWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
