@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '/backend/schema/structs/index.dart';
 
+import '/backend/supabase/supabase.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -112,11 +113,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : PerfilWidget(),
         ),
         FFRoute(
-          name: PedidoWidget.routeName,
-          path: PedidoWidget.routePath,
+          name: MisPedidosWidget.routeName,
+          path: MisPedidosWidget.routePath,
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Pedido')
-              : PedidoWidget(),
+              ? NavBarPage(initialPage: 'MisPedidos')
+              : MisPedidosWidget(),
         ),
         FFRoute(
           name: HistorialWidget.routeName,
@@ -126,14 +127,43 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : HistorialWidget(),
         ),
         FFRoute(
-          name: TestCatalogoWidget.routeName,
-          path: TestCatalogoWidget.routePath,
-          builder: (context, params) => TestCatalogoWidget(),
-        ),
-        FFRoute(
           name: AdminUsuariosWidget.routeName,
           path: AdminUsuariosWidget.routePath,
           builder: (context, params) => AdminUsuariosWidget(),
+        ),
+        FFRoute(
+          name: ResumenPedidoWidget.routeName,
+          path: ResumenPedidoWidget.routePath,
+          builder: (context, params) => ResumenPedidoWidget(),
+        ),
+        FFRoute(
+          name: AdminProductosWidget.routeName,
+          path: AdminProductosWidget.routePath,
+          builder: (context, params) => AdminProductosWidget(),
+        ),
+        FFRoute(
+          name: InfoPedidosWidget.routeName,
+          path: InfoPedidosWidget.routePath,
+          builder: (context, params) => InfoPedidosWidget(
+            idPedidoParameters: params.getParam(
+              'idPedidoParameters',
+              ParamType.int,
+            ),
+            estadoPedido: params.getParam(
+              'estadoPedido',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: EditarProductoWidget.routeName,
+          path: EditarProductoWidget.routePath,
+          builder: (context, params) => EditarProductoWidget(
+            producto: params.getParam<ProductsRow>(
+              'producto',
+              ParamType.SupabaseRow,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

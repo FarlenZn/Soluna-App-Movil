@@ -84,7 +84,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8.0),
                       child: Image.asset(
-                        'assets/images/fondoM.webp',
+                        'assets/images/fondoM2.webp',
                         width: 500.0,
                         height: double.infinity,
                         fit: BoxFit.fill,

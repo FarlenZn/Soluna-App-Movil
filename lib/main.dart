@@ -151,7 +151,7 @@ class _NavBarPageState extends State<NavBarPage> {
   Widget build(BuildContext context) {
     final tabs = {
       'Menu': MenuWidget(),
-      'Pedido': PedidoWidget(),
+      'MisPedidos': MisPedidosWidget(),
       'Historial': HistorialWidget(),
       'Perfil': PerfilWidget(),
     };
