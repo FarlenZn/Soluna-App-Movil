@@ -111,8 +111,8 @@ class _AdminUsuariosWidgetState extends State<AdminUsuariosWidget>
                     child: Stack(
                       children: [
                         Container(
-                          width: 405.0,
-                          height: 153.67,
+                          width: 432.86,
+                          height: 153.7,
                           decoration: BoxDecoration(),
                           child: Row(
                             mainAxisSize: MainAxisSize.max,

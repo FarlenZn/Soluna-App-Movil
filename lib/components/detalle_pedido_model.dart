@@ -1,8 +1,8 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'test_catalogo_widget.dart' show TestCatalogoWidget;
+import 'detalle_pedido_widget.dart' show DetallePedidoWidget;
 import 'package:flutter/material.dart';
 
-class TestCatalogoModel extends FlutterFlowModel<TestCatalogoWidget> {
+class DetallePedidoModel extends FlutterFlowModel<DetallePedidoWidget> {
   @override
   void initState(BuildContext context) {}
 

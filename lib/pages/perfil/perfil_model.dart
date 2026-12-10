@@ -21,58 +21,17 @@ class PerfilModel extends FlutterFlowModel<PerfilWidget> {
   FocusNode? nombreUsuarioFocusNode;
   TextEditingController? nombreUsuarioTextController;
   String? Function(BuildContext, String?)? nombreUsuarioTextControllerValidator;
-  String? _nombreUsuarioTextControllerValidator(
-      BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'El nombre es obligatorio';
-    }
-
-    if (val.length > 50) {
-      return 'maximo 50 letras.';
-    }
-
-    return null;
-  }
-
   // State field(s) for Telfono widget.
   FocusNode? telfonoFocusNode;
   TextEditingController? telfonoTextController;
   String? Function(BuildContext, String?)? telfonoTextControllerValidator;
-  String? _telfonoTextControllerValidator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'El teléfono es obligatorio';
-    }
-
-    if (val.length > 15) {
-      return 'maximo son 15';
-    }
-
-    return null;
-  }
-
   // State field(s) for Direccion widget.
   FocusNode? direccionFocusNode;
   TextEditingController? direccionTextController;
   String? Function(BuildContext, String?)? direccionTextControllerValidator;
-  String? _direccionTextControllerValidator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'La dirección es obligatoria';
-    }
-
-    if (val.length > 150) {
-      return 'maximo 150 letras ';
-    }
-
-    return null;
-  }
 
   @override
-  void initState(BuildContext context) {
-    nombreUsuarioTextControllerValidator =
-        _nombreUsuarioTextControllerValidator;
-    telfonoTextControllerValidator = _telfonoTextControllerValidator;
-    direccionTextControllerValidator = _direccionTextControllerValidator;
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
