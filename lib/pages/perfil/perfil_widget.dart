@@ -288,7 +288,7 @@ class _PerfilWidgetState extends State<PerfilWidget>
                                             child: FFButtonWidget(
                                               onPressed: () async {
                                                 context.pushNamed(
-                                                    AdminUsuariosWidget
+                                                    AdminProductosWidget
                                                         .routeName);
                                               },
                                               text: 'Panel de trabajador',

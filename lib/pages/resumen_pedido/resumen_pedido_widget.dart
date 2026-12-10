@@ -93,7 +93,7 @@ class _ResumenPedidoWidgetState extends State<ResumenPedidoWidget> {
                                   alignment: AlignmentDirectional(0.0, 0.0),
                                   child: Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 20.0, 0.0, 150.0),
+                                        0.0, 20.0, 0.0, 80.0),
                                     child: Text(
                                       'Pedidos',
                                       style: FlutterFlowTheme.of(context)
