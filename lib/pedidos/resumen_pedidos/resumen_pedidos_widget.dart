@@ -5,28 +5,28 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'resumen_pedido_model.dart';
-export 'resumen_pedido_model.dart';
+import 'resumen_pedidos_model.dart';
+export 'resumen_pedidos_model.dart';
 
-class ResumenPedidoWidget extends StatefulWidget {
-  const ResumenPedidoWidget({super.key});
+class ResumenPedidosWidget extends StatefulWidget {
+  const ResumenPedidosWidget({super.key});
 
-  static String routeName = 'ResumenPedido';
-  static String routePath = '/resumenPedido';
+  static String routeName = 'ResumenPedidos';
+  static String routePath = '/resumenPedidos';
 
   @override
-  State<ResumenPedidoWidget> createState() => _ResumenPedidoWidgetState();
+  State<ResumenPedidosWidget> createState() => _ResumenPedidosWidgetState();
 }
 
-class _ResumenPedidoWidgetState extends State<ResumenPedidoWidget> {
-  late ResumenPedidoModel _model;
+class _ResumenPedidosWidgetState extends State<ResumenPedidosWidget> {
+  late ResumenPedidosModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => ResumenPedidoModel());
+    _model = createModel(context, () => ResumenPedidosModel());
   }
 
   @override

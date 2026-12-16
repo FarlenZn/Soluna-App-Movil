@@ -1,10 +1,13 @@
 import '/backend/supabase/supabase.dart';
 import '/components/opcion_producto_item_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'editar_producto_model.dart';
@@ -356,6 +359,54 @@ class _EditarProductoWidgetState extends State<EditarProductoWidget> {
                               .asValidator(context),
                         ),
                       ),
+                      FlutterFlowDropDown<String>(
+                        controller: _model.dropDownValueController ??=
+                            FormFieldController<String>(
+                          _model.dropDownValue ??= '',
+                        ),
+                        options: List<String>.from(['1', '2', '3']),
+                        optionLabels: ['Pizzas', 'Hamburguesas', 'Sándwiches'],
+                        onChanged: (val) =>
+                            safeSetState(() => _model.dropDownValue = val),
+                        width: 200.0,
+                        height: 40.0,
+                        textStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.override(
+                                  font: GoogleFonts.inter(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                                  color: Color(0xFF1A1A1A),
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontStyle,
+                                ),
+                        hintText: 'Select...',
+                        icon: Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          color: FlutterFlowTheme.of(context).secondaryText,
+                          size: 24.0,
+                        ),
+                        fillColor: Colors.white,
+                        elevation: 2.0,
+                        borderColor: Colors.transparent,
+                        borderWidth: 0.0,
+                        borderRadius: 8.0,
+                        margin: EdgeInsetsDirectional.fromSTEB(
+                            12.0, 0.0, 12.0, 0.0),
+                        hidesUnderline: true,
+                        isOverButton: false,
+                        isSearchable: false,
+                        isMultiSelect: false,
+                      ),
                       Material(
                         color: Colors.transparent,
                         child: SwitchListTile.adaptive(
@@ -444,6 +495,17 @@ class _EditarProductoWidgetState extends State<EditarProductoWidget> {
                               'name': _model.textController1.text,
                               'description': _model.textController2.text,
                               'is_active': _model.switchListTileValue,
+                              'category_id': () {
+                                if (_model.dropDownValue == '2') {
+                                  return 2;
+                                } else if (_model.dropDownValue == '3') {
+                                  return 3;
+                                } else if (_model.dropDownValue == '1') {
+                                  return 1;
+                                } else {
+                                  return widget.producto?.categoryId;
+                                }
+                              }(),
                             },
                             matchingRows: (rows) => rows.eqOrNull(
                               'id',
@@ -527,13 +589,57 @@ class _EditarProductoWidgetState extends State<EditarProductoWidget> {
                           borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
-                      FutureBuilder<List<ProductOptionsRow>>(
-                        future: ProductOptionsTable().queryRows(
-                          queryFn: (q) => q.eqOrNull(
-                            'product_id',
-                            widget.producto?.id,
-                          ),
+                      FFButtonWidget(
+                        onPressed: () async {
+                          await ProductOptionsTable().insert({
+                            'product_id': widget.producto?.id,
+                            'price': 1000,
+                            'name': 'Nueva talla',
+                          });
+                          safeSetState(() => _model.requestCompleter = null);
+                          await _model.waitForRequestCompleted();
+                        },
+                        text: '+ Agregar talla',
+                        options: FFButtonOptions(
+                          height: 40.0,
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              16.0, 0.0, 16.0, 0.0),
+                          iconPadding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 0.0, 0.0, 0.0),
+                          color: Color(0xFFF9B522),
+                          textStyle:
+                              FlutterFlowTheme.of(context).titleSmall.override(
+                                    font: GoogleFonts.interTight(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
+                                    ),
+                                    color: Color(0xFF1F4D3A),
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                          elevation: 0.0,
+                          borderRadius: BorderRadius.circular(8.0),
                         ),
+                      ),
+                      FutureBuilder<List<ProductOptionsRow>>(
+                        future: (_model.requestCompleter ??=
+                                Completer<List<ProductOptionsRow>>()
+                                  ..complete(ProductOptionsTable().queryRows(
+                                    queryFn: (q) => q.eqOrNull(
+                                      'product_id',
+                                      widget.producto?.id,
+                                    ),
+                                  )))
+                            .future,
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
                           if (!snapshot.hasData) {

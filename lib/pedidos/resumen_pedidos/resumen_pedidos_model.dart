@@ -1,8 +1,8 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'resumen_pedido_widget.dart' show ResumenPedidoWidget;
+import 'resumen_pedidos_widget.dart' show ResumenPedidosWidget;
 import 'package:flutter/material.dart';
 
-class ResumenPedidoModel extends FlutterFlowModel<ResumenPedidoWidget> {
+class ResumenPedidosModel extends FlutterFlowModel<ResumenPedidosWidget> {
   @override
   void initState(BuildContext context) {}
 

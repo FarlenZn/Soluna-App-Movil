@@ -120,11 +120,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : MisPedidosWidget(),
         ),
         FFRoute(
-          name: HistorialWidget.routeName,
-          path: HistorialWidget.routePath,
+          name: HistorialPedidosWidget.routeName,
+          path: HistorialPedidosWidget.routePath,
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Historial')
-              : HistorialWidget(),
+              ? NavBarPage(initialPage: 'HistorialPedidos')
+              : HistorialPedidosWidget(),
         ),
         FFRoute(
           name: AdminUsuariosWidget.routeName,
@@ -132,9 +132,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => AdminUsuariosWidget(),
         ),
         FFRoute(
-          name: ResumenPedidoWidget.routeName,
-          path: ResumenPedidoWidget.routePath,
-          builder: (context, params) => ResumenPedidoWidget(),
+          name: ResumenPedidosWidget.routeName,
+          path: ResumenPedidosWidget.routePath,
+          builder: (context, params) => ResumenPedidosWidget(),
         ),
         FFRoute(
           name: AdminProductosWidget.routeName,
@@ -164,6 +164,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               ParamType.SupabaseRow,
             ),
           ),
+        ),
+        FFRoute(
+          name: ConfirmarPedidoWidget.routeName,
+          path: ConfirmarPedidoWidget.routePath,
+          builder: (context, params) => ConfirmarPedidoWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

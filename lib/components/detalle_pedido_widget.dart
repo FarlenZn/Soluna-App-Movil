@@ -183,7 +183,7 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                             ),
                       ),
                       Text(
-                        listViewOrderItemsRow.optionName,
+                        listViewOrderItemsRow.optionName!,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.inter(
                                 fontWeight: FlutterFlowTheme.of(context)
