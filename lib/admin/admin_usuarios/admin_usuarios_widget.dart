@@ -142,7 +142,7 @@ class _AdminUsuariosWidgetState extends State<AdminUsuariosWidget>
                             children: [
                               Container(
                                 width: 416.4,
-                                height: 550.37,
+                                height: 542.89,
                                 decoration: BoxDecoration(
                                   color: Color(0xFFFFFEFE),
                                 ),
@@ -251,47 +251,130 @@ class _AdminUsuariosWidgetState extends State<AdminUsuariosWidget>
                                               controller:
                                                   _model.tabBarController,
                                               children: [
-                                                Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  children: [
-                                                    Builder(
-                                                      builder: (context) {
-                                                        final usuarioActual =
-                                                            adminUsuariosProfilesRowList
-                                                                .toList();
+                                                SingleChildScrollView(
+                                                  child: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Builder(
+                                                        builder: (context) {
+                                                          final usuarioActual =
+                                                              adminUsuariosProfilesRowList
+                                                                  .toList();
 
-                                                        return ListView.builder(
-                                                          padding:
-                                                              EdgeInsets.zero,
-                                                          shrinkWrap: true,
-                                                          scrollDirection:
-                                                              Axis.vertical,
-                                                          physics:
-                                                              const AlwaysScrollableScrollPhysics(),
-                                                          itemCount:
-                                                              usuarioActual
-                                                                  .length,
-                                                          itemBuilder: (context,
-                                                              usuarioActualIndex) {
-                                                            final usuarioActualItem =
-                                                                usuarioActual[
-                                                                    usuarioActualIndex];
-                                                            return Visibility(
-                                                              visible: (_model
-                                                                          .filtroRol ==
-                                                                      'todos') ||
-                                                                  (usuarioActualItem
-                                                                          .role ==
-                                                                      _model
-                                                                          .filtroRol),
-                                                              child: Container(
-                                                                decoration:
-                                                                    BoxDecoration(),
+                                                          return ListView
+                                                              .builder(
+                                                            padding:
+                                                                EdgeInsets.zero,
+                                                            shrinkWrap: true,
+                                                            scrollDirection:
+                                                                Axis.vertical,
+                                                            physics:
+                                                                const AlwaysScrollableScrollPhysics(),
+                                                            itemCount:
+                                                                usuarioActual
+                                                                    .length,
+                                                            itemBuilder: (context,
+                                                                usuarioActualIndex) {
+                                                              final usuarioActualItem =
+                                                                  usuarioActual[
+                                                                      usuarioActualIndex];
+                                                              return Visibility(
+                                                                visible: (_model
+                                                                            .filtroRol ==
+                                                                        'todos') ||
+                                                                    (usuarioActualItem
+                                                                            .role ==
+                                                                        _model
+                                                                            .filtroRol),
+                                                                child:
+                                                                    Container(
+                                                                  decoration:
+                                                                      BoxDecoration(),
+                                                                  child:
+                                                                      UsuarioItemWidget(
+                                                                    key: Key(
+                                                                        'Keyplg_${usuarioActualIndex}_of_${usuarioActual.length}'),
+                                                                    userId: valueOrDefault<
+                                                                        String>(
+                                                                      usuarioActualItem
+                                                                          .id,
+                                                                      '\'\'',
+                                                                    ),
+                                                                    userName:
+                                                                        valueOrDefault<
+                                                                            String>(
+                                                                      usuarioActualItem
+                                                                          .name,
+                                                                      '\'\'',
+                                                                    ),
+                                                                    userEmail:
+                                                                        valueOrDefault<
+                                                                            String>(
+                                                                      usuarioActualItem
+                                                                          .email,
+                                                                      '\'\'',
+                                                                    ),
+                                                                    userPhone:
+                                                                        valueOrDefault<
+                                                                            String>(
+                                                                      usuarioActualItem
+                                                                          .phone,
+                                                                      '\'\'',
+                                                                    ),
+                                                                    userRole:
+                                                                        usuarioActualItem
+                                                                            .role!,
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                          );
+                                                        },
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                SingleChildScrollView(
+                                                  child: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Builder(
+                                                        builder: (context) {
+                                                          final usuarioActual =
+                                                              adminUsuariosProfilesRowList
+                                                                  .toList();
+
+                                                          return ListView
+                                                              .builder(
+                                                            padding:
+                                                                EdgeInsets.zero,
+                                                            shrinkWrap: true,
+                                                            scrollDirection:
+                                                                Axis.vertical,
+                                                            physics:
+                                                                const AlwaysScrollableScrollPhysics(),
+                                                            itemCount:
+                                                                usuarioActual
+                                                                    .length,
+                                                            itemBuilder: (context,
+                                                                usuarioActualIndex) {
+                                                              final usuarioActualItem =
+                                                                  usuarioActual[
+                                                                      usuarioActualIndex];
+                                                              return Visibility(
+                                                                visible: (_model
+                                                                            .filtroRol ==
+                                                                        'todos') ||
+                                                                    (usuarioActualItem
+                                                                            .role ==
+                                                                        _model
+                                                                            .filtroRol),
                                                                 child:
                                                                     UsuarioItemWidget(
                                                                   key: Key(
-                                                                      'Keyplg_${usuarioActualIndex}_of_${usuarioActual.length}'),
+                                                                      'Keyr5b_${usuarioActualIndex}_of_${usuarioActual.length}'),
                                                                   userId:
                                                                       valueOrDefault<
                                                                           String>(
@@ -324,244 +407,173 @@ class _AdminUsuariosWidgetState extends State<AdminUsuariosWidget>
                                                                       usuarioActualItem
                                                                           .role!,
                                                                 ),
-                                                              ),
-                                                            );
-                                                          },
-                                                        );
-                                                      },
-                                                    ),
-                                                  ],
+                                                              );
+                                                            },
+                                                          );
+                                                        },
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
-                                                Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  children: [
-                                                    Builder(
-                                                      builder: (context) {
-                                                        final usuarioActual =
-                                                            adminUsuariosProfilesRowList
-                                                                .toList();
+                                                SingleChildScrollView(
+                                                  child: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Builder(
+                                                        builder: (context) {
+                                                          final usuarioActual =
+                                                              adminUsuariosProfilesRowList
+                                                                  .toList();
 
-                                                        return ListView.builder(
-                                                          padding:
-                                                              EdgeInsets.zero,
-                                                          shrinkWrap: true,
-                                                          scrollDirection:
-                                                              Axis.vertical,
-                                                          physics:
-                                                              const AlwaysScrollableScrollPhysics(),
-                                                          itemCount:
-                                                              usuarioActual
-                                                                  .length,
-                                                          itemBuilder: (context,
-                                                              usuarioActualIndex) {
-                                                            final usuarioActualItem =
-                                                                usuarioActual[
-                                                                    usuarioActualIndex];
-                                                            return Visibility(
-                                                              visible: (_model
-                                                                          .filtroRol ==
-                                                                      'todos') ||
-                                                                  (usuarioActualItem
-                                                                          .role ==
-                                                                      _model
-                                                                          .filtroRol),
-                                                              child:
-                                                                  UsuarioItemWidget(
-                                                                key: Key(
-                                                                    'Keyr5b_${usuarioActualIndex}_of_${usuarioActual.length}'),
-                                                                userId:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .id,
-                                                                  '\'\'',
-                                                                ),
-                                                                userName:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .name,
-                                                                  '\'\'',
-                                                                ),
-                                                                userEmail:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .email,
-                                                                  '\'\'',
-                                                                ),
-                                                                userPhone:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .phone,
-                                                                  '\'\'',
-                                                                ),
-                                                                userRole:
+                                                          return ListView
+                                                              .builder(
+                                                            padding:
+                                                                EdgeInsets.zero,
+                                                            shrinkWrap: true,
+                                                            scrollDirection:
+                                                                Axis.vertical,
+                                                            physics:
+                                                                const AlwaysScrollableScrollPhysics(),
+                                                            itemCount:
+                                                                usuarioActual
+                                                                    .length,
+                                                            itemBuilder: (context,
+                                                                usuarioActualIndex) {
+                                                              final usuarioActualItem =
+                                                                  usuarioActual[
+                                                                      usuarioActualIndex];
+                                                              return Visibility(
+                                                                visible: (_model
+                                                                            .filtroRol ==
+                                                                        'todos') ||
+                                                                    (usuarioActualItem
+                                                                            .role ==
+                                                                        _model
+                                                                            .filtroRol),
+                                                                child:
+                                                                    UsuarioItemWidget(
+                                                                  key: Key(
+                                                                      'Key2te_${usuarioActualIndex}_of_${usuarioActual.length}'),
+                                                                  userId:
+                                                                      valueOrDefault<
+                                                                          String>(
                                                                     usuarioActualItem
-                                                                        .role!,
-                                                              ),
-                                                            );
-                                                          },
-                                                        );
-                                                      },
-                                                    ),
-                                                  ],
+                                                                        .id,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userName:
+                                                                      valueOrDefault<
+                                                                          String>(
+                                                                    usuarioActualItem
+                                                                        .name,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userEmail:
+                                                                      valueOrDefault<
+                                                                          String>(
+                                                                    usuarioActualItem
+                                                                        .email,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userPhone:
+                                                                      valueOrDefault<
+                                                                          String>(
+                                                                    usuarioActualItem
+                                                                        .phone,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userRole:
+                                                                      usuarioActualItem
+                                                                          .role!,
+                                                                ),
+                                                              );
+                                                            },
+                                                          );
+                                                        },
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
-                                                Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  children: [
-                                                    Builder(
-                                                      builder: (context) {
-                                                        final usuarioActual =
-                                                            adminUsuariosProfilesRowList
-                                                                .toList();
+                                                SingleChildScrollView(
+                                                  child: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Builder(
+                                                        builder: (context) {
+                                                          final usuarioActual =
+                                                              adminUsuariosProfilesRowList
+                                                                  .toList();
 
-                                                        return ListView.builder(
-                                                          padding:
-                                                              EdgeInsets.zero,
-                                                          shrinkWrap: true,
-                                                          scrollDirection:
-                                                              Axis.vertical,
-                                                          physics:
-                                                              const AlwaysScrollableScrollPhysics(),
-                                                          itemCount:
-                                                              usuarioActual
-                                                                  .length,
-                                                          itemBuilder: (context,
-                                                              usuarioActualIndex) {
-                                                            final usuarioActualItem =
-                                                                usuarioActual[
-                                                                    usuarioActualIndex];
-                                                            return Visibility(
-                                                              visible: (_model
-                                                                          .filtroRol ==
-                                                                      'todos') ||
-                                                                  (usuarioActualItem
-                                                                          .role ==
-                                                                      _model
-                                                                          .filtroRol),
-                                                              child:
-                                                                  UsuarioItemWidget(
-                                                                key: Key(
-                                                                    'Key2te_${usuarioActualIndex}_of_${usuarioActual.length}'),
-                                                                userId:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .id,
-                                                                  '\'\'',
-                                                                ),
-                                                                userName:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .name,
-                                                                  '\'\'',
-                                                                ),
-                                                                userEmail:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .email,
-                                                                  '\'\'',
-                                                                ),
-                                                                userPhone:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .phone,
-                                                                  '\'\'',
-                                                                ),
-                                                                userRole:
+                                                          return ListView
+                                                              .builder(
+                                                            padding:
+                                                                EdgeInsets.zero,
+                                                            shrinkWrap: true,
+                                                            scrollDirection:
+                                                                Axis.vertical,
+                                                            physics:
+                                                                const AlwaysScrollableScrollPhysics(),
+                                                            itemCount:
+                                                                usuarioActual
+                                                                    .length,
+                                                            itemBuilder: (context,
+                                                                usuarioActualIndex) {
+                                                              final usuarioActualItem =
+                                                                  usuarioActual[
+                                                                      usuarioActualIndex];
+                                                              return Visibility(
+                                                                visible: (_model
+                                                                            .filtroRol ==
+                                                                        'todos') ||
+                                                                    (usuarioActualItem
+                                                                            .role ==
+                                                                        _model
+                                                                            .filtroRol),
+                                                                child:
+                                                                    UsuarioItemWidget(
+                                                                  key: Key(
+                                                                      'Keyvfz_${usuarioActualIndex}_of_${usuarioActual.length}'),
+                                                                  userId:
+                                                                      valueOrDefault<
+                                                                          String>(
                                                                     usuarioActualItem
-                                                                        .role!,
-                                                              ),
-                                                            );
-                                                          },
-                                                        );
-                                                      },
-                                                    ),
-                                                  ],
-                                                ),
-                                                Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  children: [
-                                                    Builder(
-                                                      builder: (context) {
-                                                        final usuarioActual =
-                                                            adminUsuariosProfilesRowList
-                                                                .toList();
-
-                                                        return ListView.builder(
-                                                          padding:
-                                                              EdgeInsets.zero,
-                                                          shrinkWrap: true,
-                                                          scrollDirection:
-                                                              Axis.vertical,
-                                                          physics:
-                                                              const AlwaysScrollableScrollPhysics(),
-                                                          itemCount:
-                                                              usuarioActual
-                                                                  .length,
-                                                          itemBuilder: (context,
-                                                              usuarioActualIndex) {
-                                                            final usuarioActualItem =
-                                                                usuarioActual[
-                                                                    usuarioActualIndex];
-                                                            return Visibility(
-                                                              visible: (_model
-                                                                          .filtroRol ==
-                                                                      'todos') ||
-                                                                  (usuarioActualItem
-                                                                          .role ==
-                                                                      _model
-                                                                          .filtroRol),
-                                                              child:
-                                                                  UsuarioItemWidget(
-                                                                key: Key(
-                                                                    'Keyvfz_${usuarioActualIndex}_of_${usuarioActual.length}'),
-                                                                userId:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .id,
-                                                                  '\'\'',
-                                                                ),
-                                                                userName:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .name,
-                                                                  '\'\'',
-                                                                ),
-                                                                userEmail:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .email,
-                                                                  '\'\'',
-                                                                ),
-                                                                userPhone:
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  usuarioActualItem
-                                                                      .phone,
-                                                                  '\'\'',
-                                                                ),
-                                                                userRole:
+                                                                        .id,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userName:
+                                                                      valueOrDefault<
+                                                                          String>(
                                                                     usuarioActualItem
-                                                                        .role!,
-                                                              ),
-                                                            );
-                                                          },
-                                                        );
-                                                      },
-                                                    ),
-                                                  ],
+                                                                        .name,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userEmail:
+                                                                      valueOrDefault<
+                                                                          String>(
+                                                                    usuarioActualItem
+                                                                        .email,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userPhone:
+                                                                      valueOrDefault<
+                                                                          String>(
+                                                                    usuarioActualItem
+                                                                        .phone,
+                                                                    '\'\'',
+                                                                  ),
+                                                                  userRole:
+                                                                      usuarioActualItem
+                                                                          .role!,
+                                                                ),
+                                                              );
+                                                            },
+                                                          );
+                                                        },
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ],
                                             ),

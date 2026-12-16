@@ -165,7 +165,7 @@ class _PerfilWidgetState extends State<PerfilWidget>
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8.0),
                             child: Image.asset(
-                              'assets/images/fondoM2.webp',
+                              'assets/images/Fondo4.webp',
                               width: double.infinity,
                               height: double.infinity,
                               fit: BoxFit.cover,

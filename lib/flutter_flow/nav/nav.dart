@@ -168,20 +168,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ConfirmarPedidoWidget.routeName,
           path: ConfirmarPedidoWidget.routePath,
-          builder: (context, params) => ConfirmarPedidoWidget(
-            pId: params.getParam(
-              'pId',
-              ParamType.int,
-            ),
-            pNombre: params.getParam(
-              'pNombre',
-              ParamType.String,
-            ),
-            pPrecio: params.getParam(
-              'pPrecio',
-              ParamType.int,
-            ),
-          ),
+          builder: (context, params) => ConfirmarPedidoWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
