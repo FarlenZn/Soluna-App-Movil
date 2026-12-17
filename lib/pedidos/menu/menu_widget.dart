@@ -453,7 +453,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                                                             },
                                                             child: Container(
                                                               width: 100.0,
-                                                              height: 112.37,
+                                                              height: 122.18,
                                                               decoration:
                                                                   BoxDecoration(
                                                                 color: Colors
@@ -572,35 +572,37 @@ class _MenuWidgetState extends State<MenuWidget> {
                                                                                     fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                                   ),
                                                                             ),
-                                                                            Align(
-                                                                              alignment: AlignmentDirectional(0.0, 0.0),
-                                                                              child: Container(
-                                                                                width: 90.0,
-                                                                                height: 26.0,
-                                                                                decoration: BoxDecoration(
-                                                                                  color: listViewProductsCatalogRow.isAvailable! ? Color(0xFF1E4D3A) : Color(0xFFD32F2F),
-                                                                                  borderRadius: BorderRadius.only(
-                                                                                    topLeft: Radius.circular(13.0),
-                                                                                    topRight: Radius.circular(13.0),
-                                                                                    bottomLeft: Radius.circular(13.0),
-                                                                                    bottomRight: Radius.circular(13.0),
+                                                                            Expanded(
+                                                                              child: Align(
+                                                                                alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                child: Container(
+                                                                                  width: 90.0,
+                                                                                  height: 26.0,
+                                                                                  decoration: BoxDecoration(
+                                                                                    color: listViewProductsCatalogRow.isAvailable! ? Color(0xFF1E4D3A) : Color(0xFFD32F2F),
+                                                                                    borderRadius: BorderRadius.only(
+                                                                                      topLeft: Radius.circular(13.0),
+                                                                                      topRight: Radius.circular(13.0),
+                                                                                      bottomLeft: Radius.circular(13.0),
+                                                                                      bottomRight: Radius.circular(13.0),
+                                                                                    ),
                                                                                   ),
-                                                                                ),
-                                                                                child: Align(
-                                                                                  alignment: AlignmentDirectional(0.0, 0.0),
-                                                                                  child: Text(
-                                                                                    listViewProductsCatalogRow.isAvailable! ? 'Disponible' : 'Agotado',
-                                                                                    style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                          font: GoogleFonts.inter(
+                                                                                  child: Align(
+                                                                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                    child: Text(
+                                                                                      listViewProductsCatalogRow.isAvailable! ? 'Disponible' : 'Agotado',
+                                                                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                            font: GoogleFonts.inter(
+                                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                            color: Colors.white,
+                                                                                            fontSize: 12.0,
+                                                                                            letterSpacing: 0.0,
                                                                                             fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                                                                                             fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                                           ),
-                                                                                          color: Colors.white,
-                                                                                          fontSize: 12.0,
-                                                                                          letterSpacing: 0.0,
-                                                                                          fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                        ),
+                                                                                    ),
                                                                                   ),
                                                                                 ),
                                                                               ),

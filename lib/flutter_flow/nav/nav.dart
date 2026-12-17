@@ -169,6 +169,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ConfirmarPedidoWidget.routeName,
           path: ConfirmarPedidoWidget.routePath,
           builder: (context, params) => ConfirmarPedidoWidget(),
+        ),
+        FFRoute(
+          name: PedidosTrabajadorWidget.routeName,
+          path: PedidosTrabajadorWidget.routePath,
+          builder: (context, params) => PedidosTrabajadorWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

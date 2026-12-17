@@ -16,3 +16,5 @@ export '/pedidos/info_pedidos/info_pedidos_widget.dart' show InfoPedidosWidget;
 export '/editar_producto/editar_producto_widget.dart' show EditarProductoWidget;
 export '/pedidos/confirmar_pedido/confirmar_pedido_widget.dart'
     show ConfirmarPedidoWidget;
+export '/admin/pedidos_trabajador/pedidos_trabajador_widget.dart'
+    show PedidosTrabajadorWidget;
