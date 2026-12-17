@@ -15,15 +15,26 @@ Future<bool> guardarItemsPedido(
   List<ItemCarritoStruct> carrito,
 ) async {
   try {
-    final filas = carrito
-        .map((i) => {
-              'order_id': orderId,
-              'product_id': i.optionId,
-              'product_name': i.productName,
-              'quantity': i.quantity,
-              'unit_price': i.unitPrice,
-            })
-        .toList();
+    final filas = <Map<String, dynamic>>[];
+    for (final i in carrito) {
+      // Obtener el product_id real desde product_options
+      final opt = await SupaFlow.client
+          .from('product_options')
+          .select('product_id')
+          .eq('id', i.optionId)
+          .maybeSingle();
+
+      filas.add({
+        'order_id': orderId,
+        'product_id': opt?['product_id'] ?? i.optionId,
+        'option_id': i.optionId,
+        'product_name': i.productName,
+        'option_name': i.optionName,
+        'quantity': i.quantity,
+        'unit_price': i.unitPrice,
+        'subtotal': i.unitPrice * i.quantity,
+      });
+    }
 
     await SupaFlow.client.from('order_items').insert(filas);
     return true;
